@@ -1,0 +1,275 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+body {
+    overflow-x: hidden;
+    background-color: #0B2F4A; 
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 顶部悬浮导航 */
+.top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+    padding: 0px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    width: 100%;
+}
+.nav-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.igem-logo {
+    min-width: 100px;
+}
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+    color: #F5F8FA;
+    font-weight: 600;
+}
+
+/* 核心模块*/
+.single-module {
+    position: relative;
+    min-height: 100vh;
+    padding: 4rem 0;
+    background: linear-gradient(
+        to bottom,
+        hsl(204, 70%, 80%) 10%, 
+        hsl(155, 42%, 69%) 14%, 
+        hsl(204, 70%, 70%) 25%, 
+        hsl(204, 65%, 60%) 35%, 
+        hsl(204, 60%, 50%) 50%, 
+        hsl(204, 70%, 30%) 75%, 
+        hsl(204, 75%, 20%) 100% 
+    );
+    overflow: hidden;
+}
+
+/* 背景元素 */
+.bg-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    transition: transform 0.15s ease-out;
+}
+
+/* 第1层*/
+.bg-mountains1 {
+    position: absolute;
+    top: 2%;
+    left: 0;
+    width: 100%;
+    height: 260px;
+
+    background: linear-gradient(
+        to bottom,
+        hsl(145, 30%, 60%),  
+        hsl(145, 30%, 58%) 60%,
+        hsl(196, 70%, 80%) 100%  
+    );
+    clip-path: polygon(
+        0 85%, 10% 70%, 20% 80%, 30% 65%, 40% 75%,
+        50% 60%, 60% 70%, 70% 55%, 80% 75%, 90% 65%, 100% 80%,
+        100% 100%, 0 100%
+    );
+    filter: blur(1px); 
+    opacity: 0.95;
+    z-index: 6;
+}
+
+/* 第2层*/
+.bg-mountains2 {
+    position: absolute;
+    top: 3%;
+    left: 0;
+    width: 100%;
+    height: 226px;
+    background: linear-gradient(
+        to bottom,
+        hsl(145, 30%, 60%),  
+        hsl(145, 30%, 55%) 60%,
+        hsl(204, 70%, 82%) 100% 
+    );
+    clip-path: polygon(
+        0 80%, 15% 65%, 30% 75%, 45% 60%, 55% 70%,
+        65% 55%, 80% 70%, 90% 60%, 100% 75%,
+        100% 100%, 0 100%
+    );
+    filter: blur(1px);
+    opacity: 0.9;
+    z-index: 5;
+}
+
+/* 星星 */
+.bg-stars {
+    position: absolute;
+    top: 30%; 
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: 
+        radial-gradient(circle, #FFFFFF 1px, transparent 1px),
+        radial-gradient(circle, #E0EFFF 1px, transparent 1px);
+    background-size: 50px 50px;
+    background-position: 0 0, 15px 15px;
+    opacity: 0.7;
+    z-index: 1;
+}
+
+/* 内容 */
+.content-container {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* 顶部卡片 */
+.small-card {
+    display: flex;
+    gap: 2rem;
+    background: rgba(118, 188, 184, 0.8);
+    padding: 1rem 2rem;
+    border-radius: 4px;
+    color: #F5F8FA;
+    margin-top: 16rem; 
+}
+.small-card h3 {
+    margin-bottom: 0.5rem;
+}
+.small-card ul {
+    list-style: none;
+    line-height: 1.8;
+}
+.past-label {
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+/* 主内容卡片 */
+.main-card {
+    height: 1000px;
+    background: rgba(214, 234, 248, 0.9);
+    padding: 2.5rem;
+    border-radius: 8px;
+    color: #0B2F4A;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.main-card h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #1A5276;
+}
+.main-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: #2874A6;
+}
+.main-card p {
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+.progress-title {
+    font-size: 1.2rem;
+    margin: 1.5rem 0 0.8rem;
+    color: #2874A6;
+}
+.progress-list {
+    list-style: disc;
+    padding-left: 1.5rem;
+    line-height: 1.8;
+}
+
+/* 项目卡片 */
+.projects {
+    background: rgba(174, 214, 241, 0.8);
+    padding: 1.5rem;
+    border-radius: 8px;
+    color: #0B2F4A;
+}
+.projects h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    color: #1A5276;
+}
+.past-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+.past-item {
+    background: rgba(255, 255, 255, 0.473);
+    padding: 1rem;
+    border-radius: 4px;
+    text-align: center;
+}
+.past-item img {
+    height: 160px;
+    
+    margin-bottom: 1rem;
+}
+.past-item h4 {
+    color: #1A5276;
+    margin-bottom: 0.5rem;
+}
+
+/* 底部图标栏*/
+.bottom-bar {
+    margin-top: 3rem;
+    color: #062f53;
+}
+
+.copyright {
+    margin-top: 3rem;
+    color: #b1cfe9;
+}
+
+.icons {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+.icons a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s;
+}
+.icons a:hover {
+    color: #1A5276;
+}
+.copyright {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(11, 47, 74, 0.2);
+}
+.igem-logo {
+    width: 60px;
+}
